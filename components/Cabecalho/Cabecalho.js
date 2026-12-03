@@ -46,6 +46,7 @@ export default function Cabecalho() {
             >
               Sair
             </button>
+            @
           </>
         ) : (
           <Link href="/login" className={styles.link}>
