@@ -1,0 +1,108 @@
+/* app/eventos/[id]/detalhe.module.css */
+
+.detalhe {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: calc(var(--espaco) * 1.5);
+  color: var(--cor-texto);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.categoria {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cor-destaque-texto);
+}
+
+.selo {
+  background: var(--cor-perigo);
+  color: var(--cor-superficie);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--raio);
+}
+
+.descricao {
+  color: var(--cor-texto-suave);
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
+.infos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--espaco);
+  margin: calc(var(--espaco) * 1.5) 0;
+  padding: var(--espaco);
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.infos dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cor-texto-suave);
+}
+
+.infos dd {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.progresso {
+  margin-bottom: calc(var(--espaco) * 1.5);
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.barra {
+  height: 8px;
+  background: var(--cor-borda);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.preenchido {
+  height: 100%;
+  background: var(--cor-destaque);
+  transition: width 0.3s ease;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: var(--espaco);
+}
+
+.editar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1rem;
+  background: var(--cor-principal);
+  color: var(--cor-superficie);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--raio);
+  transition: background 0.15s ease;
+}
+
+.editar:hover {
+  background: var(--cor-principal-hover);
+}

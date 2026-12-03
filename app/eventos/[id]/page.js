@@ -7,8 +7,14 @@ import Botao from "@/components/Botao/Botao";
 import Carregando from "@/components/Carregando/Carregando";
 import Mensagem from "@/components/Mensagem/Mensagem";
 import ModalConfirmacao from "@/components/ModalConfirmacao/ModalConfirmacao";
-import { buscarEvento, excluirEvento } from "@/lib/banco";
+import {
+  buscarEvento,
+  excluirEvento,
+  comprarIngresso,
+  ingressosRestantes,
+} from "@/lib/banco";
 import { useSessao } from "@/lib/sessao";
+import { formatarData, formatarPreco, eventoEncerrado } from "@/lib/formatar";
 import styles from "./detalhe.module.css";
 
 export default function DetalheEvento() {
@@ -19,10 +25,16 @@ export default function DetalheEvento() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
   const [confirmando, setConfirmando] = useState(false);
+  const [restantes, setRestantes] = useState(null);
+  const [comprando, setComprando] = useState(false);
+  const [mensagem, setMensagem] = useState("");
 
   useEffect(() => {
-    buscarEvento(id)
-      .then((encontrado) => setEvento(encontrado))
+    Promise.all([buscarEvento(id), ingressosRestantes(id)])
+      .then(([ev, qtd]) => {
+        setEvento(ev);
+        setRestantes(qtd);
+      })
       .catch((e) => setErro(e.message))
       .finally(() => setCarregando(false));
   }, [id]);
@@ -37,6 +49,24 @@ export default function DetalheEvento() {
     }
   };
 
+  const comprar = async () => {
+    setComprando(true);
+    setMensagem("");
+    try {
+      await comprarIngresso(id);
+      setRestantes(await ingressosRestantes(id));
+      setMensagem("Ingresso comprado com sucesso!");
+    } catch (e) {
+      if (e.status === 401) {
+        router.push("/login");
+        return;
+      }
+      setMensagem(e.message);
+    } finally {
+      setComprando(false);
+    }
+  };
+
   if (carregando) return <Carregando />;
   if (!evento) {
     return (
@@ -47,16 +77,62 @@ export default function DetalheEvento() {
     );
   }
 
+  // só aqui o evento já existe, então as contas ficam seguras
+  const vendidos = restantes !== null ? evento.capacidade - restantes : 0;
+  const percentual = Math.min(
+    Math.round((vendidos / evento.capacidade) * 100),
+    100,
+  );
+  const esgotado = restantes === 0;
+  const encerrado = eventoEncerrado(evento.data_hora);
+
   return (
     <article className={styles.detalhe}>
       <Mensagem tipo="erro">{erro}</Mensagem>
-      <span className={styles.categoria}>{evento.categoria}</span>
+
+      <div className={styles.topo}>
+        <span className={styles.categoria}>{evento.categoria}</span>
+        {encerrado && <span className={styles.selo}>Encerrado</span>}
+        {esgotado && !encerrado && (
+          <span className={styles.selo}>Esgotado</span>
+        )}
+      </div>
+
       <h1>{evento.nome}</h1>
-      <p className={styles.info}>
-        {evento.data_hora} · {evento.local}
-      </p>
-      <p>{evento.preco}</p>
-      <p>{evento.capacidade}</p>
+
+      {evento.descricao && (
+        <p className={styles.descricao}>{evento.descricao}</p>
+      )}
+
+      <dl className={styles.infos}>
+        <div>
+          <dt>Data e hora</dt>
+          <dd>{formatarData(evento.data_hora)}</dd>
+        </div>
+        <div>
+          <dt>Local</dt>
+          <dd>{evento.local}</dd>
+        </div>
+        <div>
+          <dt>Preço</dt>
+          <dd>{formatarPreco(evento.preco)}</dd>
+        </div>
+      </dl>
+
+      {restantes !== null && (
+        <div className={styles.progresso}>
+          <div className={styles.barra}>
+            <div
+              className={styles.preenchido}
+              style={{ width: `${percentual}%` }}
+            />
+          </div>
+          <p>
+            {vendidos} de {evento.capacidade} ingressos vendidos · {restantes}{" "}
+            restantes
+          </p>
+        </div>
+      )}
 
       <div className={styles.acoes}>
         <Botao
@@ -83,7 +159,23 @@ export default function DetalheEvento() {
             </Botao>
           </>
         )}
+        <Botao
+          variante="principal"
+          type="button"
+          onClick={comprar}
+          disabled={comprando || esgotado || encerrado}
+        >
+          {encerrado
+            ? "Encerrado"
+            : esgotado
+              ? "Esgotado"
+              : comprando
+                ? "Comprando..."
+                : "Comprar"}
+        </Botao>
       </div>
+
+      <Mensagem>{mensagem}</Mensagem>
 
       <ModalConfirmacao
         aberto={confirmando}
@@ -91,7 +183,7 @@ export default function DetalheEvento() {
         aoConfirmar={excluir}
         aoCancelar={() => setConfirmando(false)}
       >
-        <p>{evento.nome} vai ser apagada. Não dá para desfazer.</p>
+        <p>{evento.nome} vai ser apagado. Não dá para desfazer.</p>
       </ModalConfirmacao>
     </article>
   );

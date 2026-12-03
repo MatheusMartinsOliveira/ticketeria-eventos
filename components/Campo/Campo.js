@@ -1,7 +1,5 @@
 import styles from "./Campo.module.css";
 
-// Um campo de formulário completo: rótulo, entrada e a mensagem de erro embaixo.
-// multilinha: vira <textarea>. Com opções dentro (children): vira <select>.
 export default function Campo({
   rotulo,
   id,

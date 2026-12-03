@@ -11,7 +11,8 @@ const VAZIO = {
   data_hora: "",
   local: "",
   preco: "",
-  local: "",
+  capacidade: 0,
+  descricao: "",
   categoria_id: "",
 };
 
@@ -34,13 +35,13 @@ export default function FormEvento({
     const novos = {};
     if (dados.nome.trim().length < 5)
       novos.nome = "O nome do evento precisa de pelo menos 5 letras.";
-    if (Number(dados.tempo) <= 0)
+    if (!dados.data_hora)
       novos.data_hora = "Informe a data e hora em data (dia/mes/ano) e hora.";
     if (dados.categoria_id === "")
       novos.categoria_id = "Escolha uma categoria.";
     if (dados.local === "") novos.local = "Informe o local do evento.";
-    if (dados.capacidade.trim() === 0)
-      novos.capacidade = "Informe a capacidade do evento";
+    if (dados.capacidade <= 0)
+      novos.capacidade = "Informe a capacidade do evento.";
     return novos;
   };
 
@@ -56,6 +57,7 @@ export default function FormEvento({
       await aoSalvar(dados);
     } catch (erro) {
       setMensagem(erro.message);
+    } finally {
       setSalvando(false);
     }
   };
@@ -71,12 +73,19 @@ export default function FormEvento({
         onChange={mudar}
         erro={erros.nome}
       />
+      <Campo
+        rotulo="Descrição"
+        id="descricao"
+        name="descricao"
+        value={dados.descricao ?? ""}
+        onChange={mudar}
+      />
       <div className={styles.linha}>
         <Campo
           rotulo="Data e Hora"
           id="data_hora"
           name="data_hora"
-          type="datetime-local23"
+          type="datetime-local"
           value={dados.data_hora}
           onChange={mudar}
           erro={erros.data_hora}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useSessao, sair } from "@/lib/sessao";
 import styles from "./Cabecalho.module.css";
 
 const LINKS = [
@@ -12,11 +13,17 @@ const LINKS = [
 export default function Cabecalho() {
   const caminho = usePathname();
   const router = useRouter();
+  const { usuario } = useSessao();
+
+  const fazerLogout = () => {
+    sair();
+    router.push("/");
+  };
 
   return (
     <header className={styles.cabecalho}>
       <Link href="/" className={styles.marca}>
-        Lista de Eventos
+        EventFlow
       </Link>
       <nav className={styles.menu}>
         {LINKS.map((link) => (
@@ -28,6 +35,22 @@ export default function Cabecalho() {
             {link.texto}
           </Link>
         ))}
+        {usuario ? (
+          <>
+            <span className={styles.link}>Olá, {usuario.nome}</span>
+            <button
+              type="button"
+              className="botao-secundario"
+              onClick={fazerLogout}
+            >
+              Sair
+            </button>
+          </>
+        ) : (
+          <Link href="/login" className={styles.link}>
+            Entrar
+          </Link>
+        )}
       </nav>
     </header>
   );

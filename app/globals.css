@@ -59,7 +59,7 @@ button:disabled {
 }
 
 .botao-secundario:hover {
-  background: var(--cor-borda);
+  background: var(--cor-texto-suave);
 }
 
 .conteudo {

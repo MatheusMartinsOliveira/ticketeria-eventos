@@ -1,0 +1,43 @@
+/* app/meus-ingressos/ingressos.module.css */
+.lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--espaco);
+}
+
+.cartao {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cor-destaque);
+  border-radius: var(--raio);
+  padding: var(--espaco) calc(var(--espaco) * 1.25);
+  color: var(--cor-texto);
+}
+
+.cartao h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.cartao h2 a {
+  color: var(--cor-principal);
+  text-decoration: none;
+}
+
+.cartao h2 a:hover {
+  color: var(--cor-destaque-texto);
+  text-decoration: underline;
+}
+
+.detalhe {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.codigo {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+}
