@@ -28,10 +28,17 @@
   text-decoration: none;
   padding: 0.25rem 0;
   border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.link:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.5);
 }
 
 .ativo {
-  border-bottom-color: var(--cor-principal);
+  border-bottom-color: var(--cor-superficie);
+  font-weight: bold;
 }
 
 .menu button {

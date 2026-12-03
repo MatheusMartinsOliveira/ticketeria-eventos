@@ -8,6 +8,7 @@ import styles from "./Cabecalho.module.css";
 const LINKS = [
   { href: "/", texto: "Eventos" },
   { href: "/eventos/novo", texto: "Novo evento" },
+  { href: "/categorias", texto: "Categorias" },
 ];
 
 export default function Cabecalho() {

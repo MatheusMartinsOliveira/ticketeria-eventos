@@ -1,0 +1,93 @@
+.pagina {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.cabecalho h1 {
+  margin: 0;
+  color: var(--cor-principal);
+}
+
+.etiqueta {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--cor-destaque-texto);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.total {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid var(--cor-borda);
+  border-radius: 50%;
+  background: var(--cor-superficie);
+  color: var(--cor-destaque-texto);
+  font-weight: 800;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: calc(var(--raio) * 2);
+  background: var(--cor-superficie);
+}
+
+.formulario input {
+  width: 100%;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 64px;
+  padding: 1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  font-weight: 700;
+}
+
+.marcador {
+  width: 0.65rem;
+  height: 0.65rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--cor-destaque);
+}
+
+@media (max-width: 520px) {
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario button {
+    width: 100%;
+  }
+}
