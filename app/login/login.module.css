@@ -1,12 +1,109 @@
-.login {
-  max-width: 400px;
-  margin: 2rem auto;
-  padding: 1.5rem;
-  background: var(--cor-superficie);
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio);
+.pagina {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1rem;
 }
 
-.login h1 {
-  margin-top: 0;
+.cartao {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 2.25rem 2rem 1.75rem;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: calc(var(--raio) * 2);
+  box-shadow:
+    0 1px 2px rgba(24, 24, 27, 0.04),
+    0 12px 32px -12px rgba(24, 24, 27, 0.15);
+  overflow: hidden;
+}
+
+.cartao::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--cor-principal), var(--cor-destaque));
+}
+
+.cabecalho {
+  margin-bottom: 1.5rem;
+}
+
+.etiqueta {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-destaque-texto);
+}
+
+.titulo {
+  margin: 0 0 0.35rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--cor-principal);
+}
+
+.subtitulo {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--cor-texto-suave);
+}
+
+/* Ajustes nos componentes, sem alterar os arquivos deles */
+.cartao input {
+  padding: 0.7rem 0.8rem;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.cartao input::placeholder {
+  color: #a1a1aa;
+}
+
+.cartao input:focus {
+  outline: none;
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 3px rgba(201, 151, 63, 0.25);
+}
+
+.cartao button[type="submit"] {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+}
+
+.rodape {
+  margin: 1.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--cor-borda);
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.rodape a {
+  color: var(--cor-destaque-texto);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rodape a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .pagina {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .cartao {
+    padding: 1.75rem 1.25rem 1.5rem;
+  }
 }

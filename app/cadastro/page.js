@@ -2,25 +2,32 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Campo from "@/components/Campo/Campo";
 import Botao from "@/components/Botao/Botao";
 import Mensagem from "@/components/Mensagem/Mensagem";
-import { entrar } from "@/lib/sessao";
-import styles from "./cadastro.module.css";
 import { cadastrarUsuario } from "@/lib/banco";
+import styles from "./cadastro.module.css";
 
 export default function Cadastro() {
   const router = useRouter();
+  const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [confirmarSenha, setConfirmarSenha] = useState("");
   const [erro, setErro] = useState("");
+  const [enviando, setEnviando] = useState(false);
 
   const enviar = async (event) => {
     event.preventDefault();
     setErro("");
 
-    if (email.trim() === "" || senha === "" || confirmarSenha === "") {
+    if (
+      nome.trim() === "" ||
+      email.trim() === "" ||
+      senha === "" ||
+      confirmarSenha === ""
+    ) {
       setErro("Preencha os campos.");
       return;
     }
@@ -28,50 +35,83 @@ export default function Cadastro() {
       setErro("As senhas não coincidem.");
       return;
     }
+    if (senha.length < 6) {
+      setErro("A senha precisa ter pelo menos 6 caracteres.");
+      return;
+    }
 
+    setEnviando(true);
     try {
-      const nome = email.split("@")[0];
-      await cadastrarUsuario({ nome, email, senha });
+      await cadastrarUsuario({ nome: nome.trim(), email, senha });
       router.replace("/login");
     } catch (e) {
       setErro(e.message);
+      setEnviando(false);
     }
   };
 
   return (
-    <form className={styles.cadastro} onSubmit={enviar} noValidate>
-      <h1>Cadastrar</h1>
-      <Mensagem tipo="erro">{erro}</Mensagem>
-      <Campo
-        rotulo="Nome"
-        id="nome"
-        type="text"
-        value={email.split("@")[0]}
-        onChange={(e) => setEmail(e.target.value)}
-      ></Campo>
+    <div className={styles.pagina}>
+      <form className={styles.cartao} onSubmit={enviar} noValidate>
+        <header className={styles.cabecalho}>
+          <span className={styles.etiqueta}>Crie sua conta</span>
+          <h1 className={styles.titulo}>Cadastrar</h1>
+          <p className={styles.subtitulo}>
+            Cadastre-se para comprar ingressos e criar seus próprios eventos.
+          </p>
+        </header>
 
-      <Campo
-        rotulo="E-mail"
-        id="email"
-        type="email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
-      <Campo
-        rotulo="Senha"
-        id="senha"
-        type="password"
-        value={senha}
-        onChange={(e) => setSenha(e.target.value)}
-      />
-      <Campo
-        rotulo="Confirmar senha"
-        id="confirmarSenha"
-        type="password"
-        value={confirmarSenha}
-        onChange={(e) => setConfirmarSenha(e.target.value)}
-      ></Campo>
-      <Botao type="submit">Entrar</Botao>
-    </form>
+        <Mensagem tipo="erro">{erro}</Mensagem>
+
+        <Campo
+          rotulo="Nome"
+          id="nome"
+          name="nome"
+          type="text"
+          autoComplete="name"
+          placeholder="Seu nome"
+          value={nome}
+          onChange={(e) => setNome(e.target.value)}
+        />
+        <Campo
+          rotulo="E-mail"
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          placeholder="voce@exemplo.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <Campo
+          rotulo="Senha"
+          id="senha"
+          name="senha"
+          type="password"
+          autoComplete="new-password"
+          placeholder="Mínimo de 6 caracteres"
+          value={senha}
+          onChange={(e) => setSenha(e.target.value)}
+        />
+        <Campo
+          rotulo="Confirmar senha"
+          id="confirmarSenha"
+          name="confirmarSenha"
+          type="password"
+          autoComplete="new-password"
+          placeholder="Repita a senha"
+          value={confirmarSenha}
+          onChange={(e) => setConfirmarSenha(e.target.value)}
+        />
+
+        <Botao type="submit" disabled={enviando}>
+          {enviando ? "Cadastrando..." : "Criar conta"}
+        </Botao>
+
+        <p className={styles.rodape}>
+          Já tem conta? <Link href="/login">Entrar</Link>
+        </p>
+      </form>
+    </div>
   );
 }

@@ -77,7 +77,6 @@ export default function DetalheEvento() {
     );
   }
 
-  // só aqui o evento já existe, então as contas ficam seguras
   const vendidos = restantes !== null ? evento.capacidade - restantes : 0;
   const percentual = Math.min(
     Math.round((vendidos / evento.capacidade) * 100),

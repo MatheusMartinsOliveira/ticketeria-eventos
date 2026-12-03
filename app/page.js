@@ -11,7 +11,7 @@ import styles from "./page.module.css";
 export default function PaginaInicial() {
   const [eventos, setEventos] = useState([]);
   const [categorias, setCategorias] = useState([]);
-  const [categoria, setCategoria] = useState(0); // 0 = todas
+  const [categoria, setCategoria] = useState(0);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
 
