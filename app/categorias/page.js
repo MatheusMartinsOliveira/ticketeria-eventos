@@ -63,7 +63,7 @@ export default function Categorias() {
       {erro && <Mensagem tipo="erro">{erro}</Mensagem>}
       {sucesso && <Mensagem tipo="sucesso">{sucesso}</Mensagem>}
 
-      {usuario && (
+      {usuario?.cargo === "admin" && (
         <form className={styles.formulario} onSubmit={cadastrar}>
           <Campo
             rotulo="Nova categoria"

@@ -28,8 +28,8 @@ export default function Login() {
 
     setEnviando(true);
     try {
-      const { token, nome } = await fazerLogin({ email, senha });
-      entrar(token, nome);
+      const { token, nome, cargo } = await fazerLogin({ email, senha });
+      entrar(token, nome, cargo);
       router.replace("/");
     } catch (e) {
       setErro(e.message);

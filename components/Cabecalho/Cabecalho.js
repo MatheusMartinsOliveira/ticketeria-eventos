@@ -7,14 +7,16 @@ import styles from "./Cabecalho.module.css";
 
 const LINKS = [
   { href: "/", texto: "Eventos" },
-  { href: "/eventos/novo", texto: "Novo evento" },
-  { href: "/categorias", texto: "Categorias" },
+  { href: "/eventos/novo", texto: "Novo evento", admin: true },
+  { href: "/categorias", texto: "Categorias", admin: true },
+  { href: "/usuarios", texto: "Usuários", admin: true },
 ];
 
 export default function Cabecalho() {
   const caminho = usePathname();
   const router = useRouter();
   const { usuario } = useSessao();
+  const ehAdmin = usuario?.cargo === "admin";
 
   const fazerLogout = () => {
     sair();
@@ -27,7 +29,7 @@ export default function Cabecalho() {
         EventFlow
       </Link>
       <nav className={styles.menu}>
-        {LINKS.map((link) => (
+        {LINKS.filter((link) => !link.admin || ehAdmin).map((link) => (
           <Link
             key={link.href}
             href={link.href}
@@ -46,7 +48,6 @@ export default function Cabecalho() {
             >
               Sair
             </button>
-            @
           </>
         ) : (
           <Link href="/login" className={styles.link}>

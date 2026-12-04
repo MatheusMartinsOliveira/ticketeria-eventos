@@ -30,7 +30,7 @@ export default function EditarEvento() {
   };
 
   return (
-    <RotaProtegida>
+    <RotaProtegida somenteAdmin>
       <h1>Editar evento</h1>
       {carregando ? (
         <p>Carregando...</p>
