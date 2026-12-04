@@ -141,7 +141,7 @@ export default function DetalheEvento() {
         >
           ← Voltar
         </Botao>
-        {usuario && (
+        {usuario?.cargo === "admin" && (
           <>
             <Link
               href={`/eventos/${evento.id}/editar`}
