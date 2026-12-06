@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EventFlow
 
-## Getting Started
+Site da **EventFlow**, uma ticketeria premium para eventos exclusivos: concertos de gala, jantares degustação, experiências e muito mais. Este repositório é o **front-end**; a API está em [api-projeto-final](https://github.com/MatheusMartinsOliveira/api-projeto-final).
 
-First, run the development server:
+> Feito por Matheus Martins no curso Desenvolvendo Web Frontend.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+🔗 **Site no ar:** [https://ticketeria-eventos.vercel.app/]
+
+## Funcionalidades
+
+**Para todos os visitantes**
+
+- Lista de eventos com filtro por categoria
+- Página de detalhe com data, local, preço e barra de ingressos vendidos
+- Selos de **Encerrado** e **Esgotado**
+- Cadastro e login
+
+**Para clientes (logados)**
+
+- Compra de ingressos (limite de 10 por evento)
+- Página **Meus ingressos**
+
+**Para administradores**
+
+- Criar, editar e excluir eventos
+- Criar categorias
+- Painel de usuários: ver contas, promover ou rebaixar cargos e excluir contas
+
+Os links e botões de administração só aparecem para admins, e a API valida o cargo em todas as rotas protegidas.
+
+## Telas
+
+| Rota                   | Descrição                   | Acesso                           |
+| ---------------------- | --------------------------- | -------------------------------- |
+| `/`                    | Lista de eventos com filtro | Público                          |
+| `/eventos/[id]`        | Detalhe do evento e compra  | Público (comprar exige login)    |
+| `/login`               | Entrar                      | Público                          |
+| `/cadastro`            | Criar conta                 | Público                          |
+| `/categorias`          | Lista de categorias         | Público (cadastro só para admin) |
+| `/meus-ingressos`      | Ingressos do usuário        | Login                            |
+| `/eventos/novo`        | Criar evento                | Admin                            |
+| `/eventos/[id]/editar` | Editar evento               | Admin                            |
+| `/usuarios`            | Administração de contas     | Admin                            |
+
+## Tecnologias
+
+- [Next.js](https://nextjs.org/) 16 (App Router)
+- [React](https://react.dev/) 19
+- CSS Modules
+- Deploy no [Vercel](https://vercel.com/)
+
+## Estrutura do projeto
+
+```
+app/                     # páginas (App Router)
+components/              # Botao, Campo, Mensagem, CardEvento, FormEvento, Cabecalho...
+lib/
+  api.js                 # função base de requisição à API
+  banco.js               # funções que chamam cada endpoint
+  sessao.js              # token e dados do usuário no localStorage
+  formatar.js            # formatação de data e preço
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Como rodar localmente
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+**Pré-requisito:** Node.js. A API precisa estar no ar (a de produção ou uma rodando localmente).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# 1. clonar e instalar
+git clone [URL deste repositório]
+cd ticketeria-eventos
+npm install
 
-## Learn More
+# 2. criar o arquivo .env.local na raiz
+echo "NEXT_PUBLIC_API_URL=https://api-eventflow.onrender.com" > .env.local
 
-To learn more about Next.js, take a look at the following resources:
+# 3. rodar
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+O site abre em `http://localhost:3000`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Variáveis de ambiente
 
-## Deploy on Vercel
+| Variável              | Descrição                                                                      |
+| --------------------- | ------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_API_URL` | URL da API, **sem barra no final** (ex.: `https://api-eventflow.onrender.com`) |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+> Variáveis `NEXT_PUBLIC_` são gravadas no código durante o build. Se mudar o valor no Vercel, faça um novo deploy.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Observação sobre a API
+
+A API está hospedada em plano gratuito do Render, que "dorme" quando fica parada. **A primeira requisição pode levar de 30 a 60 segundos.**
+
+## Demonstração
+
+![Lista de eventos](docs/lista.png)
+![Detalhe do evento](docs/detalhe.png)
+![Meus ingressos](docs/meus-ingressos.png)
+![Painel de usuários](docs/usuarios.png)
+
+## Autor
+
+**[Matheus Martins]** · [GitHub](https://github.com/MatheusMartinsOliveira)
